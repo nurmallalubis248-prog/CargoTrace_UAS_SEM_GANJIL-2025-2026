@@ -179,7 +179,7 @@
     const line = L.polyline(pts, style).addTo(layer);
     if (mode !== 'ROAD') { return; }
     const coords = pts.map((p) => p[1] + ',' + p[0]).join(';');
-    fetch('https://router.project-osrm.org/route/v1/driving/' + coords + '?overview=full&geometries=geojson')
+    fetch((window.CT_ROUTING_URL || 'https://router.project-osrm.org/route/v1/driving') + '/' + coords + '?overview=full&geometries=geojson')
       .then((r) => r.json())
       .then((j) => {
         if (j.routes && j.routes[0]) { line.setLatLngs(j.routes[0].geometry.coordinates.map((c) => [c[1], c[0]])); }

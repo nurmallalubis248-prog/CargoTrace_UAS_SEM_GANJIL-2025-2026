@@ -562,4 +562,3 @@
 })();
 </script>
 @endpush
-```[cite: 7]

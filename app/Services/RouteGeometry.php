@@ -66,7 +66,7 @@ class RouteGeometry
     {
         try {
             $response = Http::timeout(8)->get(
-                sprintf('https://router.project-osrm.org/route/v1/driving/%F,%F;%F,%F', $a[1], $a[0], $b[1], $b[0]),
+                sprintf('%s/%F,%F;%F,%F', config('services.routing.base_url'), $a[1], $a[0], $b[1], $b[0]),
                 ['overview' => 'full', 'geometries' => 'geojson']
             );
             $coords = $response->json('routes.0.geometry.coordinates');

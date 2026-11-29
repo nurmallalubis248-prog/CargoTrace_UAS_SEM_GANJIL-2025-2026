@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
  * Cara kerjanya (hanya aktif bila session('is_viewer') === true):
  *  1. Pengunjung diberi pengguna VIRTUAL (objek User di memori, tidak pernah disimpan ke tabel `users`), sehingga
  *     middleware `auth`, `verified`, `role:admin`, policy, dan auth()->user()->name tetap berjalan tanpa error.
- *  2. Semua request selain GET/HEAD diblokir, begitu juga route *.create, *.edit, dan reports.pdf (unduh PDF)
+ *  2. Semua request selain GET/HEAD diblokir, begitu juga route *.create, *.edit, dan reports.pdf (unduh PDF), serta halaman Pengguna (admin.users.*) dan Log audit (admin.audit.*)
  *     (kecuali viewer.enter / viewer.exit).
  *
  * Middleware ini didaftarkan di grup `web` dan diberi prioritas SEBELUM `auth` (lihat bootstrap/app.php).
@@ -39,6 +39,11 @@ class ReadOnlyViewer
 
         $readOnlyMethod = in_array($request->getRealMethod(), ['GET', 'HEAD'], true)
             && in_array($request->getMethod(), ['GET', 'HEAD'], true);
+
+        // Halaman sensitif (daftar pengguna + email, log audit) tidak boleh dilihat viewer sama sekali.
+        if ($request->routeIs('admin.users.*', 'admin.audit.*')) {
+            return $this->deny($request);
+        }
 
         // reports.pdf memang GET, tetapi mengunduh file (dan menulis log audit), jadi ikut dikunci untuk viewer.
         if (! $readOnlyMethod || $request->routeIs('*.create', '*.edit', 'reports.pdf')) {

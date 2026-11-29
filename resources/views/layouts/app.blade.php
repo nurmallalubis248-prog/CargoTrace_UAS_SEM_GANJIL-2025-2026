@@ -8,7 +8,7 @@
     @include('partials.theme')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     @stack('head')
-    <script>window.CT = window.CT || {};</script>
+    <script>window.CT = window.CT || {}; window.CT_ROUTING_URL = @json(config('services.routing.base_url'));</script>
     <script src="{{ asset('js/ct-dict.js') }}?v={{ filemtime(public_path('js/ct-dict.js')) }}"></script>
     <script src="{{ asset('js/ct-i18n.js') }}?v={{ filemtime(public_path('js/ct-i18n.js')) }}"></script>
     <script src="{{ asset('js/ct-select.js') }}?v={{ filemtime(public_path('js/ct-select.js')) }}" defer></script>
@@ -92,6 +92,9 @@
     $labels = ['dashboard'=>'Dashboard','shipments'=>'Pengiriman','reports'=>'Laporan','notifications'=>'Notifikasi','carriers'=>'Pengangkut','locations'=>'Lokasi','users'=>'Pengguna','audit'=>'Log Audit'];
     $links = [['dashboard','dashboard','dashboard','dashboard'], ['shipments','shipments.index','shipments.*','shipments'], ['reports','reports.index','reports.*','reports'], ['notifications','notifications.index','notifications.*','notifications']];
     $adminLinks = ($user?->isAdmin() ?? false) ? [['carriers','admin.carriers.index','admin.carriers.*','carriers'], ['locations','admin.locations.index','admin.locations.*','locations'], ['users','admin.users.index','admin.users.*','users'], ['audit','admin.audit.index','admin.audit.*','audit']] : [];
+    if ($isViewer) {   // Viewer tidak boleh melihat menu Pengguna dan Log audit
+        $adminLinks = array_values(array_filter($adminLinks, fn ($l) => ! in_array($l[0], ['users', 'audit'], true)));
+    }
 @endphp
 <div class="flex min-h-screen">
     {{-- LEFT SIDEBAR: gradasi pink -> hijau (desain CargoTrace). Semua menu fitur ada di sini --}}

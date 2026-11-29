@@ -11,6 +11,12 @@ return [
         'api_key' => env('WEATHER_API_KEY'),
     ],
 
+    // Routing API (OSRM): real road geometry used to move the cargo along the route. No key needed for the public server.
+    // Any OSRM-compatible server works: set ROUTING_BASE_URL (e.g. your own OSRM host) in .env.
+    'routing' => [
+        'base_url' => rtrim(env('ROUTING_BASE_URL', 'https://router.project-osrm.org/route/v1/driving'), '/'),
+    ],
+
     // Nominatim (OpenStreetMap geocoding). Policy: identify your app via User-Agent, max 1 req/s, cache results.
     'geocoding' => [
         'base_url' => env('GEOCODING_BASE_URL', 'https://nominatim.openstreetmap.org/search'),

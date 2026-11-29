@@ -45,6 +45,72 @@
     </div>
 @endif
 
+@php
+    // Tahap tampilan: 0 Created, 1 Booked, 2 Picked, 3 Transit, 4 Delivered (ARRIVED = Transit selesai, menunggu Delivered).
+    $stageIndex = match ($shipment->current_status->value) {
+        'CREATED' => 0, 'BOOKED' => 1, 'PICKED_UP' => 2, 'IN_TRANSIT', 'ARRIVED' => 3, 'DELIVERED' => 4, default => -1,
+    };
+    $cancelled = $shipment->current_status->value === 'CANCELLED';
+    $firstAt = fn (string $st) => optional($events->first(fn ($e) => $e->status?->value === $st))->occurred_at;
+    $steps = [
+        ['label' => 'Created',  'at' => $shipment->created_at],
+        ['label' => 'Booked',   'at' => $firstAt('BOOKED')],
+        ['label' => 'Picked',   'at' => $firstAt('PICKED_UP')],
+        ['label' => 'Transit',  'at' => $firstAt('IN_TRANSIT')],
+        ['label' => 'Delivered', 'at' => $firstAt('DELIVERED')],
+    ];
+@endphp
+<style>
+    .ct-steps{display:flex;align-items:flex-start;margin:6px 0 2px}
+    .ct-step{flex:1;position:relative;text-align:center;min-width:0}
+    .ct-step::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:#e5e7e1;z-index:0}
+    .ct-step:first-child::before{display:none}
+    .ct-step.is-done::before,.ct-step.is-current::before{background:#506E33}
+    .ct-dot{position:relative;z-index:1;width:36px;height:36px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid #e5e7e1;color:#fff}
+    .ct-step.is-done .ct-dot{background:#506E33;border-color:#506E33}
+    .ct-step.is-current .ct-dot{border-color:#e67b9c;box-shadow:0 0 0 5px rgba(230,123,156,.22);animation:ctPulse 1.8s ease-in-out infinite}
+    .ct-dot svg{width:18px;height:18px}
+    .ct-name{margin-top:8px;font-size:.8rem;font-weight:600;color:#6b7280}
+    .ct-step.is-done .ct-name,.ct-step.is-current .ct-name{color:#26331A}
+    .ct-time{margin-top:2px;font-size:.68rem;line-height:1.25;color:#9ca3af}
+    @keyframes ctPulse{50%{box-shadow:0 0 0 9px rgba(230,123,156,.08)}}
+    @media (max-width:520px){.ct-name{font-size:.68rem}.ct-time{display:none}.ct-dot{width:30px;height:30px}.ct-step::before{top:14px}}
+</style>
+<div class="card mb-4">
+    <h2 class="mb-3 font-semibold">Shipment status</h2>
+    @if($cancelled)
+        <p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">Shipment cancelled.</p>
+    @else
+        <div class="ct-steps" id="ct-steps">
+            @foreach($steps as $i => $st)
+                @php $state = $i <= $stageIndex ? 'is-done' : ($i === $stageIndex + 1 ? 'is-current' : ''); @endphp
+                <div class="ct-step {{ $state }}">
+                    <div class="ct-dot">
+                        @if($state === 'is-done')
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                        @endif
+                    </div>
+                    <div class="ct-name">{{ $st['label'] }}</div>
+                    @if($state === 'is-done' && $st['at'])
+                        <div class="ct-time">{{ $st['at']->format('d M H:i') }} UTC</div>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+        <p class="mt-4 text-center text-xs text-ink-500">
+            @if($shipment->current_status->value === 'DELIVERED')
+                <span>Delivered</span> {{ $shipment->actual_arrival_at?->format('Y-m-d H:i') }} UTC
+            @elseif($shipment->current_status->value === 'PENDING')
+                <span>Waiting for confirmation from an admin or operator.</span>
+            @else
+                <span>ETA</span> {{ ($shipment->estimated_arrival_at ?? $shipment->expected_arrival_at)?->format('Y-m-d H:i') ?? '-' }} UTC
+                @if($shipment->current_location_label) &middot; {{ $shipment->current_location_label }} @endif
+                &middot; <span>Updated automatically</span>
+            @endif
+        </p>
+    @endif
+</div>
+
 <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
     <div class="card lg:col-span-2">
         <h2 class="mb-3 font-semibold">Details</h2>
@@ -197,7 +263,10 @@
                             <div id="status-box">
                                 <label class="label">New status</label>
                                 <select class="input" name="status">
-                                    @foreach($shipment->current_status->allowedNext() as $n)@continue($n->value === 'DELIVERED' && ! auth()->user()->isAdmin())<option value="{{ $n->value }}">{{ $n->value }}</option>@endforeach
+                                    @foreach([\App\Enums\ShipmentStatus::BOOKED, \App\Enums\ShipmentStatus::PICKED_UP, \App\Enums\ShipmentStatus::IN_TRANSIT, \App\Enums\ShipmentStatus::ARRIVED, \App\Enums\ShipmentStatus::DELIVERED, \App\Enums\ShipmentStatus::CANCELLED] as $n)
+                                        {{-- Semua tahap ditampilkan; yang belum boleh (urutan status divalidasi backend) dinonaktifkan. --}}
+                                        <option value="{{ $n->value }}" @disabled(! $shipment->current_status->canTransitionTo($n) || ($n->value === 'DELIVERED' && ! auth()->user()->isAdmin()))>{{ $n->value }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div id="eta-box" class="hidden">

@@ -39,7 +39,7 @@
   function osrm(wps) {   // public OSRM demo server; result cached in localStorage; null on any failure
     const key = 'ct_route:' + wps.map((p) => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join('|');
     try { const c = localStorage.getItem(key); if (c) { return Promise.resolve(JSON.parse(c)); } } catch (e) { /* storage unavailable */ }
-    const url = 'https://router.project-osrm.org/route/v1/driving/' + wps.map((p) => p[1] + ',' + p[0]).join(';') + '?overview=full&geometries=geojson';
+    const url = (window.CT_ROUTING_URL || 'https://router.project-osrm.org/route/v1/driving') + '/' + wps.map((p) => p[1] + ',' + p[0]).join(';') + '?overview=full&geometries=geojson';
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
     return fetch(url, { signal: ac.signal }).then((r) => r.json()).then((j) => {
       clearTimeout(to);

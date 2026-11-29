@@ -205,6 +205,16 @@ class ShipmentRequestFlowTest extends TestCase
         $this->assertSame(0, AppNotification::where('type', 'SHIPMENT_PROCESSED')->count());
     }
 
+    public function test_viewer_mode_cannot_open_users_and_audit_pages(): void
+    {
+        $viewer = ['is_viewer' => true];
+        $this->withSession($viewer)->get('/admin/users')->assertRedirect();
+        $this->withSession($viewer)->get('/admin/audit-logs')->assertRedirect();
+        $this->withSession($viewer)->get('/dashboard')->assertOk()
+            ->assertDontSee(route('admin.users.index'), false)
+            ->assertDontSee(route('admin.audit.index'), false);
+    }
+
     public function test_customer_still_sees_new_request_button_and_confirm_received_flow_is_unchanged(): void
     {
         $customer = $this->makeUser(User::ROLE_CUSTOMER);
