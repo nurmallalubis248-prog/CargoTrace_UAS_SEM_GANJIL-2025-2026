@@ -14,6 +14,10 @@ return [
         'medium_max_hours' => (float) env('CARGOTRACE_DELAY_MEDIUM_MAX_HOURS', 24),
     ],
 
+    // Email verification for self-registered customers. Set REQUIRE_EMAIL_VERIFICATION=false on hosts that cannot send
+    // mail (e.g. Railway Free/Hobby block outbound SMTP): new customers are then verified automatically.
+    'require_email_verification' => (bool) env('REQUIRE_EMAIL_VERIFICATION', true),
+
     // Shows the demo accounts on the login page (set SHOW_DEMO_ACCOUNTS=true on the demo deployment).
     'show_demo_accounts' => (bool) env('SHOW_DEMO_ACCOUNTS', false),
 

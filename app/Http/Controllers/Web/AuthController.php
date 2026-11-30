@@ -61,8 +61,19 @@ class AuthController extends Controller
 
         $user = new User($data);
         $user->role = User::ROLE_CUSTOMER;
+        $verifyByMail = (bool) config('cargotrace.require_email_verification', true);
+        if (! $verifyByMail) {
+            $user->email_verified_at = now();   // host cannot send mail: no verification step
+        }
         $user->save();
         $request->session()->forget('register_failed');
+
+        if (! $verifyByMail) {
+            Auth::login($user);
+            $request->session()->regenerate();
+
+            return redirect()->route('dashboard');
+        }
 
         $mailFailed = $this->sendVerification($user); // sends the verification email (MustVerifyEmail)
 
