@@ -263,7 +263,7 @@
                             <div id="status-box">
                                 <label class="label">New status</label>
                                 <select class="input" name="status">
-                                    @foreach([\App\Enums\ShipmentStatus::BOOKED, \App\Enums\ShipmentStatus::PICKED_UP, \App\Enums\ShipmentStatus::IN_TRANSIT, \App\Enums\ShipmentStatus::ARRIVED, \App\Enums\ShipmentStatus::DELIVERED, \App\Enums\ShipmentStatus::CANCELLED] as $n)
+                                    @foreach([\App\Enums\ShipmentStatus::BOOKED, \App\Enums\ShipmentStatus::PICKED_UP, \App\Enums\ShipmentStatus::IN_TRANSIT, \App\Enums\ShipmentStatus::DELIVERED, \App\Enums\ShipmentStatus::CANCELLED] as $n)
                                         {{-- Semua tahap ditampilkan; yang belum boleh (urutan status divalidasi backend) dinonaktifkan. --}}
                                         <option value="{{ $n->value }}" @disabled(! $shipment->current_status->canTransitionTo($n) || ($n->value === 'DELIVERED' && ! auth()->user()->isAdmin()))>{{ $n->value }}</option>
                                     @endforeach

@@ -35,11 +35,18 @@ class ShipmentController extends Controller
             ->with(['customer', 'carrier', 'origin', 'destination', 'exceptions', 'items'])
             ->visibleTo($request->user())
             ->filter($filters)
+            // Tab "Semua Pengiriman" hanya memuat yang masih berjalan; Terkirim dan Dibatalkan punya tab sendiri (status=...).
+            ->when(empty($filters['status']), fn ($q) => $q->whereNotIn('shipments.current_status', ['CANCELLED', 'DELIVERED']))
             ->sortBy($filters['sort'] ?? null, $filters['dir'] ?? null)
             ->paginate((int) ($filters['per_page'] ?? 10))
             ->withQueryString();
 
+        $visible = fn () => Shipment::query()->visibleTo($request->user());
+
         return view('shipments.index', [
+            'activeCount' => $visible()->whereNotIn('shipments.current_status', ['CANCELLED', 'DELIVERED'])->count(),
+            'deliveredCount' => $visible()->where('shipments.current_status', 'DELIVERED')->count(),
+            'cancelledCount' => $visible()->where('shipments.current_status', 'CANCELLED')->count(),
             'shipments' => $shipments,
             'filters' => $filters,
             'carriers' => Carrier::orderBy('name')->get(['id', 'name']),

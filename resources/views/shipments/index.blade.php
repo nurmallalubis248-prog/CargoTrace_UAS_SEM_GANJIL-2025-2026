@@ -37,6 +37,21 @@
     @endif
 </div>
 
+{{-- Tab: pengiriman berjalan vs dibatalkan (dibatalkan punya tempat sendiri, tetap di menu Pengiriman) --}}
+<style>
+    .sh-tabs { display: flex; gap: .6rem; margin: 0 0 1rem; flex-wrap: wrap; }
+    .sh-tab { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1.1rem; border-radius: 9999px; font-weight: 700; font-size: .9rem; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95); color: #6b7280; text-decoration: none; }
+    .sh-tab b { background: rgba(240,64,127,.12); color: #D6317F; border-radius: 9999px; padding: .05rem .55rem; font-size: .8rem; }
+    .sh-tab.on { background: linear-gradient(135deg, #FF7DB5, #F0407F); color: #fff; box-shadow: 0 8px 20px -8px rgba(240,64,127,.6); }
+    .sh-tab.on b { background: rgba(255,255,255,.28); color: #fff; }
+</style>
+@php $tab = $filters['status'] ?? ''; @endphp
+<div class="sh-tabs">
+    <a href="{{ route('shipments.index') }}" class="sh-tab {{ in_array($tab, ['DELIVERED', 'CANCELLED'], true) ? '' : 'on' }}">Semua Pengiriman <b>{{ $activeCount }}</b></a>
+    <a href="{{ route('shipments.index', ['status' => 'DELIVERED']) }}" class="sh-tab {{ $tab === 'DELIVERED' ? 'on' : '' }}">Terkirim <b>{{ $deliveredCount }}</b></a>
+    <a href="{{ route('shipments.index', ['status' => 'CANCELLED']) }}" class="sh-tab {{ $tab === 'CANCELLED' ? 'on' : '' }}">Dibatalkan <b>{{ $cancelledCount }}</b></a>
+</div>
+
 {{-- Kartu filter --}}
 <form id="shipFilter" method="GET" action="{{ route('shipments.index') }}" class="sh-panel sh-filters">
     <div class="sh-row sh-row-4">

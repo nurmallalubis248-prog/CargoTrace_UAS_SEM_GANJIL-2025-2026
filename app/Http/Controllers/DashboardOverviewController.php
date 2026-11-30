@@ -37,6 +37,7 @@ class DashboardOverviewController extends Controller
             ->join('locations as o', 'o.id', '=', 's.origin_id')
             ->join('locations as d', 'd.id', '=', 's.destination_id')
             ->whereNull('s.deleted_at')
+            ->where('s.current_status', '!=', 'CANCELLED')   // yang dibatalkan tidak dihitung di kartu/grafik dashboard
             ->select('s.id', 's.shipment_number', 's.carrier_id', 's.current_status', 's.is_delayed', 's.delay_hours',
                 's.created_at', 's.expected_arrival_at', 's.estimated_arrival_at', 's.actual_arrival_at',
                 'o.name as origin', 'd.name as destination');
@@ -53,7 +54,7 @@ class DashboardOverviewController extends Controller
             })->count();
         };
         $kpiRows = [
-            'total'     => $all,
+            'total'     => $all->where('current_status', '!=', 'DELIVERED'),   // yang sudah terkirim tidak dihitung di kartu Total
             'transit'   => $all->where('current_status', 'IN_TRANSIT'),
             'delivered' => $all->where('current_status', 'DELIVERED'),
             'delayed'   => $all->where('is_delayed', 1),
@@ -100,7 +101,7 @@ class DashboardOverviewController extends Controller
 
         // ---- Info Penting
         $openExc = DB::table('shipment_exceptions as e')->join('shipments as s', 's.id', '=', 'e.shipment_id')
-            ->whereNull('s.deleted_at')->where('e.status', '!=', 'RESOLVED')
+            ->whereNull('s.deleted_at')->where('s.current_status', '!=', 'CANCELLED')->where('e.status', '!=', 'RESOLVED')
             ->when($isCustomer, fn ($qq) => $qq->where('s.customer_id', $user->id))->count();
         $info = [
             ['key' => 'late24',   'count' => $all->where('is_delayed', 1)->filter(fn ($r) => (float) $r->delay_hours > 24)->count()],

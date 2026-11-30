@@ -14,7 +14,8 @@ class DashboardService
 {
     public function stats(User $user): array
     {
-        $base = fn () => Shipment::query()->visibleTo($user);
+        $base = fn () => Shipment::query()->visibleTo($user)
+            ->where('shipments.current_status', '!=', ShipmentStatus::CANCELLED->value);  // yang dibatalkan tidak dihitung/ditampilkan
 
         $total = $base()->count();
         $byStatus = $base()->toBase()
