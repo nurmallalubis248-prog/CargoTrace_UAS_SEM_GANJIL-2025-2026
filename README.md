@@ -163,6 +163,11 @@ Password hashing (bcrypt) · auth middleware and server-side authorization (poli
 6. Set `GEOCODING_USER_AGENT` to your own contact.
 7. The service worker needs HTTPS (or localhost).
 
+## Tautan Aplikasi
+- **Live Hosting:** https://cargotracesyfazahraini.ct.ws
+- **Proyek CargoTrace:** https://cargotrace.ct.ws/
+- **Lokal (Development):** `http://127.0.0.1:8000`
+
 ## Troubleshooting
 - **Dashboard cards show "–", the clock does not move, or the map is stuck.** The browser may be serving old JavaScript from the service worker cache. Open DevTools > Application > Service workers > Unregister, then Storage > Clear site data, and reload with Ctrl+F5. When you edit files in `public/js`, bump `CACHE` in `public/sw.js` (currently `cargotrace-v4`).
 - **`Table 'users' already exists` on migrate.** Do not mix the SQL import files with `php artisan migrate`. Run `php artisan migrate:fresh --seed`.
