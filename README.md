@@ -164,7 +164,6 @@ Password hashing (bcrypt) · auth middleware and server-side authorization (poli
 7. The service worker needs HTTPS (or localhost).
 
 ## Tautan Aplikasi
-- **Live Hosting:** https://cargotracesyfazahraini.ct.ws
 - **Proyek CargoTrace:** https://cargotrace.ct.ws/
 - **Lokal (Development):** `http://127.0.0.1:8000`
 
