@@ -230,9 +230,9 @@ INSERT IGNORE INTO `migrations` (`migration`, `batch`) VALUES
   ('2026_01_01_000013_make_shipment_schedule_nullable', 2);
 
 INSERT IGNORE INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `role`, `remember_token`, `created_at`, `updated_at`) VALUES
-  (1, 'Admin CargoTrace', 'admin@cargotrace.test', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'admin', NULL, @now, @now),
-  (2, 'Logistics Operator', 'operator@cargotrace.test', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'operator', NULL, @now, @now),
-  (3, 'PT Nusantara Export', 'customer1@cargotrace.test', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'customer', NULL, @now, @now),
-  (4, 'Samudra Trading Co.', 'customer2@cargotrace.test', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'customer', NULL, @now, @now);
+  (1, 'Admin CargoTrace', 'cargotrace2002@gmail.com', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'admin', NULL, @now, @now),
+  (2, 'Logistics Operator', 'operatorcargotrace@gmail.com', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'operator', NULL, @now, @now),
+  (3, 'PT Nusantara Export', 'lunacanti200207@gmail.com', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'customer', NULL, @now, @now),
+  (4, 'Samudra Trading Co.', 'malaimut087@gmail.com', @now, '$2y$12$Zx3Qm9vLpT7aKd2NwRs5eulBwwUGpfJpM0X7pabdNAXp/UzmC4kem', 'customer', NULL, @now, @now);
 
 SET FOREIGN_KEY_CHECKS = 1;
