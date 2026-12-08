@@ -14,10 +14,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->user('Admin CargoTrace', 'admin@cargotrace.test', User::ROLE_ADMIN);
-        $this->user('Logistics Operator', 'operator@cargotrace.test', User::ROLE_OPERATOR);
-        $this->user('PT Nusantara Export', 'customer1@cargotrace.test', User::ROLE_CUSTOMER);
-        $this->user('Samudra Trading Co.', 'customer2@cargotrace.test', User::ROLE_CUSTOMER);
+        $this->user('Admin CargoTrace', 'cargotrace2002@gmail.com', User::ROLE_ADMIN);
+        $this->user('Logistics Operator', 'operatorcargotrace@gmail.com', User::ROLE_OPERATOR);
+        $this->user('PT Nusantara Export', 'lunacanti200207@gmail.com', User::ROLE_CUSTOMER);
+        $this->user('Samudra Trading Co.', 'malaimut087@gmail.com', User::ROLE_CUSTOMER);
     }
 
     private function user(string $name, string $email, string $role): User

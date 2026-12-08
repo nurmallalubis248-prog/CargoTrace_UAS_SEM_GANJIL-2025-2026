@@ -3,7 +3,8 @@
 Web Programming 2 · Final Project (UAS). A Laravel application that lets logistics companies and their customers follow shipments across the world: lifecycle, tracking timeline, live map, ETA/delay detection, delay forecast, exception management, dashboard, multi-language UI and a REST API.
 
 > **Repository:** https://github.com/nurmallalubis248-prog/CargoTrace_UAS_SEM_GANJIL-2025-2026
-> **Live demo:** _TODO before submission: deploy following [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and replace this line with the public URL_ (demo accounts are listed below)
+> **Live demo (hosting):** https://cargotracenurmalla.ct.ws/
+> **Local:** http://127.0.0.1:8000 (run `php artisan serve`) · demo accounts are listed below
 
 ## Problem and solution
 Shipment information is scattered, customers cannot see the latest status, delays and exceptions are invisible, and operators have no place to prioritise follow-ups. CargoTrace centralises shipments, carriers, locations and tracking events, shows the journey on a map and timeline, flags and forecasts delays with deterministic rules, lets operators manage exceptions, and lets customers follow their cargo and confirm receipt once it has arrived.
@@ -80,10 +81,10 @@ php artisan migrate:fresh --seed
 ### Demo accounts (password: `password`)
 | Role | Name | Email |
 |---|---|---|
-| Administrator | Admin CargoTrace | admin@cargotrace.test |
-| Logistics Operator | Logistics Operator | operator@cargotrace.test |
-| Customer | PT Nusantara Export | customer1@cargotrace.test |
-| Customer | Samudra Trading Co. | customer2@cargotrace.test |
+| Administrator | Admin CargoTrace | cargotrace2002@gmail.com |
+| Logistics Operator | Logistics Operator | operatorcargotrace@gmail.com |
+| Customer | PT Nusantara Export | lunacanti200207@gmail.com |
+| Customer | Samudra Trading Co. | malaimut087@gmail.com |
 
 > Change or delete these accounts on any public deployment. The login page only lists them when `SHOW_DEMO_ACCOUNTS=true`.
 
@@ -162,6 +163,7 @@ Password hashing (bcrypt) · auth middleware and server-side authorization (poli
 5. Make `storage/` and `bootstrap/cache/` writable. Optionally `php artisan config:cache route:cache`.
 6. Set `GEOCODING_USER_AGENT` to your own contact.
 7. The service worker needs HTTPS (or localhost).
+8. Live site: https://cargotracenurmalla.ct.ws/ · Local: http://127.0.0.1:8000. The same code runs on both: `APP_URL` in `.env` decides which one (local `.env` = `http://127.0.0.1:8000`, hosting `.env` = `https://cargotracenurmalla.ct.ws`).
 
 ## Troubleshooting
 - **Dashboard cards show "–", the clock does not move, or the map is stuck.** The browser may be serving old JavaScript from the service worker cache. Open DevTools > Application > Service workers > Unregister, then Storage > Clear site data, and reload with Ctrl+F5. When you edit files in `public/js`, bump `CACHE` in `public/sw.js` (currently `cargotrace-v4`).

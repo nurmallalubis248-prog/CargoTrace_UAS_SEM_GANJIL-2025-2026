@@ -2,7 +2,7 @@
   "info": {
     "name": "CargoTrace API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Run 'Login' first; the token is stored automatically. Demo accounts: admin@/operator@/customer1@cargotrace.test, password 'password'."
+    "description": "Run 'Login' first; the token is stored automatically. Demo accounts: admin@/operator@/lunacanti200207@gmail.com, password 'password'."
   },
   "auth": {
     "type": "bearer",
@@ -89,7 +89,7 @@
             "description": "Saves the token into {{token}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@cargotrace.test\",\n  \"password\": \"password\"\n}"
+              "raw": "{\n  \"email\": \"cargotrace2002@gmail.com\",\n  \"password\": \"password\"\n}"
             },
             "auth": {
               "type": "noauth"
@@ -134,7 +134,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"operator@cargotrace.test\",\n  \"password\": \"password\"\n}"
+              "raw": "{\n  \"email\": \"operatorcargotrace@gmail.com\",\n  \"password\": \"password\"\n}"
             },
             "auth": {
               "type": "noauth"
@@ -179,7 +179,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"customer1@cargotrace.test\",\n  \"password\": \"password\"\n}"
+              "raw": "{\n  \"email\": \"lunacanti200207@gmail.com\",\n  \"password\": \"password\"\n}"
             },
             "auth": {
               "type": "noauth"

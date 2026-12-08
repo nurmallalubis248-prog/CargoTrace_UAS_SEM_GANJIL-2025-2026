@@ -1,5 +1,7 @@
 # Deployment and pre-submission checklist
 
+Live URL: https://cargotracenurmalla.ct.ws/ · Local URL: http://127.0.0.1:8000
+
 Target: a public URL where a recruiter can log in with a demo account. Any host with PHP 8.3+, MySQL 8 / MariaDB, Composer and the ability to point the web root to `public/` works (VPS, shared hosting with SSH, or a PaaS).
 
 ## 1. Prepare the server
@@ -20,7 +22,7 @@ php artisan key:generate
 ```env
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://your-domain.example
+APP_URL=https://cargotracenurmalla.ct.ws
 DB_HOST=127.0.0.1
 DB_DATABASE=...
 DB_USERNAME=...        # dedicated user
@@ -40,16 +42,26 @@ php artisan config:cache && php artisan route:cache
 Point the web server's document root to `public/`. Use **either** `php artisan migrate` **or** the SQL import files, never both.
 
 ## 5. Verify the live site
-- [ ] `https://your-domain/login` opens and the demo accounts work (admin, operator, customer).
+- [ ] `https://cargotracenurmalla.ct.ws/login` opens and the demo accounts work (admin, operator, customer).
 - [ ] Customer sees only own shipments; opening another customer's shipment returns 403/404.
 - [ ] Operator can add a tracking event; an invalid status jump is rejected.
 - [ ] Map, weather and geocoding work, and show a friendly message when the provider fails.
 - [ ] Dashboard numbers match the data; pagination and filters work.
 - [ ] `APP_DEBUG=false`: a wrong URL shows the error page, not a stack trace.
-- [ ] `https://your-domain/.env` returns 403/404 (document root is `public/`).
+- [ ] `https://cargotracenurmalla.ct.ws/.env` returns 403/404 (document root is `public/`).
 
 ## 6. Fill in the README
-Replace `_add your deployed URL here_` with the real URL and complete the **AI usage** line under *Attribution*.
+Set the live URL to `https://cargotracenurmalla.ct.ws/` (and keep the local URL `http://127.0.0.1:8000` for development) and complete the **AI usage** line under *Attribution*.
+
+## 6b. Local vs hosting
+| | Local | Hosting |
+|---|---|---|
+| URL | http://127.0.0.1:8000 | https://cargotracenurmalla.ct.ws/ |
+| `APP_ENV` / `APP_DEBUG` | `local` / `true` | `production` / `false` |
+| `APP_URL` | `http://127.0.0.1:8000` | `https://cargotracenurmalla.ct.ws` |
+| `SANCTUM_STATEFUL_DOMAINS` | `localhost,127.0.0.1,127.0.0.1:8000,cargotracenurmalla.ct.ws` | `cargotracenurmalla.ct.ws,localhost,127.0.0.1,127.0.0.1:8000` |
+
+Use `.env.hosting.example` as the base for the `.env` on the server; never upload your local `.env`.
 
 ## 7. Test evidence
 On your own machine (PHP + Composer installed):
