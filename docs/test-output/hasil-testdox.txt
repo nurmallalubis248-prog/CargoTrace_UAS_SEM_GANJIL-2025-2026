@@ -1,0 +1,306 @@
+PHPUnit 11.5.57 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: D:\cargotrace\phpunit.xml
+
+
+   PASS  Tests\Unit\EtaServiceTest
+  ✓ classify applies default thresholds with data set "early"         0.18s  
+  ✓ classify applies default thresholds with data set "exactly on ti… 0.01s  
+  ✓ classify applies default thresholds with data set "tiny delay"    0.01s  
+  ✓ classify applies default thresholds with data set "upper l o w b… 0.01s  
+  ✓ classify applies default thresholds with data set "just above l…  0.01s  
+  ✓ classify applies default thresholds with data set "upper m e d i… 0.01s  
+  ✓ classify applies default thresholds with data set "just above m…  0.01s  
+  ✓ classify applies default thresholds with data set "very late"     0.01s  
+  ✓ thresholds are configurable                                       0.01s  
+  ✓ evaluate uses eta while in transit and explains the values        0.03s  
+  ✓ evaluate uses actual arrival when delivered and ignores cancelle… 0.03s  
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                 0.01s  
+
+   PASS  Tests\Feature\AuthTest
+  ✓ api register creates customer with hashed password and ignores r… 0.23s  
+  ✓ api register validates input                                      0.04s  
+  ✓ api login with valid credentials returns token                    0.05s  
+  ✓ api login with invalid credentials returns 401                    0.03s  
+  ✓ api requires authentication                                       0.02s  
+  ✓ api token grants access and logout revokes tokens                 0.03s  
+  ✓ web guest is redirected to login                                  0.03s  
+  ✓ web login with wrong password fails and correct password works    0.23s  
+
+   PASS  Tests\Feature\DashboardTest
+  ✓ dashboard numbers come from the database and are scoped by role   0.15s  
+  ✓ dashboard with no data does not fail                              0.03s  
+  ✓ dashboard returns data for the visual widgets                     0.06s  
+  ✓ web pages render for each role and enforce access                 0.18s  
+  ✓ web business rule violation redirects back with error instead of… 0.03s  
+
+   PASS  Tests\Feature\DelayFlowTest
+  ✓ eta update flags delay with severity and notifies customer        0.05s  
+  ✓ eta update requires a new eta                                     0.02s  
+  ✓ delay filter works server side                                    0.04s  
+
+   PASS  Tests\Feature\DelayReasonTest
+  ✓ no reason when not delayed or nothing explains the delay          0.03s  
+  ✓ reason comes from the exception type                              0.02s  
+  ✓ an open exception wins over a resolved one                        0.02s  
+  ✓ dashboard lists delayed shipments with route and reason           0.03s  
+  ✓ shipment list can filter by open exception and shows the reason   0.05s  
+
+   PASS  Tests\Feature\DeliveryFlowTest
+  ✓ arrival records the arrival time notifies the customer and keeps… 0.05s  
+  ✓ customer confirms receipt and the cargo stays on the map          0.04s  
+  ✓ only the owner can confirm and operators cannot set delivered     0.04s  
+  ✓ unread counter endpoint feeds the live badge                      0.03s  
+
+   PASS  Tests\Feature\EmailVerificationTest
+  ✓ registration sends a verification email and asks to verify        0.03s  
+  ✓ unverified user cannot open the app until verified                0.03s  
+  ✓ signed link verifies the email                                    0.03s  
+  ✓ link with wrong hash does not verify                              0.02s  
+  ✓ verification email can be resent                                  0.02s  
+  ✓ users created by an admin are already verified                    0.04s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ guests are sent to the login page                                 0.02s  
+  ✓ logged in users are sent to the dashboard                         0.03s  
+
+   PASS  Tests\Feature\ExceptionTest
+  ✓ operator opens exception with detection time and timeline marker  0.03s  
+  ✓ validation and authorization                                      0.05s  
+  ✓ status moves forward and resolution time is stored                0.09s  
+  ✓ customer cannot update exception                                  0.04s  
+
+   PASS  Tests\Feature\ExternalApiTest
+  ✓ weather success                                                   0.07s  
+  ✓ weather provider error is handled gracefully                      0.03s  
+  ✓ weather timeout is handled gracefully                             0.03s  
+  ✓ weather empty payload is handled gracefully                       0.03s  
+  ✓ weather respects shipment authorization                           0.03s  
+  ✓ geocoding for staff                                               0.02s  
+  ✓ geocoding provider error is handled gracefully                    0.02s  
+  ✓ geocoding is forbidden for customers                              0.02s  
+
+   PASS  Tests\Feature\LiveMapDataTest
+  ✓ dashboard positions carry origin eta and last scan time           0.04s  
+  ✓ shipment page embeds the live route data and script               0.05s  
+
+   PASS  Tests\Feature\LocaleTest
+  ✓ login page ships english source text and the client side switche… 0.07s  
+  ✓ pdf translation groups have the same keys in english and indones… 0.05s  
+  ✓ every delay reason has an indonesian text                         0.04s  
+
+   PASS  Tests\Feature\ReferenceListApiTest
+  ✓ carriers are paginated and filterable                             0.10s  
+  ✓ locations are paginated and filterable                            0.09s  
+  ✓ customers still cannot list carriers or locations                 0.07s  
+
+   PASS  Tests\Feature\ReportTest
+  ✓ guests are redirected to login                                    0.06s  
+  ✓ customer report only lists their own shipments                    0.12s  
+  ✓ filters narrow the report                                         0.07s  
+  ✓ invalid filter value is rejected                                  0.04s  
+  ✓ summary numbers come from the database                            0.05s  
+  ✓ pdf view follows the selected language and shows the delay reaso… 0.05s  
+  ✓ pdf language must be a supported one                              0.03s  
+  ✓ pdf is downloadable when the engine is installed                  0.39s  
+
+   PASS  Tests\Feature\ShipmentApiTest
+  ✓ operator can create shipment and initial event is recorded        0.05s  
+  ✓ customer can request shipment only for themselves                 0.03s  
+  ✓ validation rejects bad data                                       0.03s  
+  ✓ customer only sees and opens own shipments                        0.06s  
+  ✓ staff see all shipments with server side pagination and filters   0.08s  
+  ✓ operator can only update shipments they created                   0.04s  
+  ✓ status cannot be changed through update endpoint                  0.04s  
+  ✓ only admin can delete and only when created                       0.04s  
+  ✓ carrier and location endpoints are role protected                 0.04s  
+
+   PASS  Tests\Feature\ShipmentRequestFlowTest
+  ✓ customer request is pending and notifies all admins and operator… 0.07s  
+  ✓ operator approval notifies admins and customer but not other ope… 0.05s  
+  ✓ admin approval notifies all operators                             0.05s  
+  ✓ staff created shipment notifies the other staff role              0.04s  
+  ✓ customer cannot approve edit or see other requests                0.06s  
+  ✓ customer form has no schedule fields but staff form has           0.05s  
+  ✓ cannot approve without schedule and operator sets it when approv… 0.08s  
+  ✓ operator can edit customer request and approve in one step        0.06s  
+  ✓ approve is only possible for pending                              0.04s  
+  ✓ viewer mode hides request buttons and blocks writes               0.08s  
+  ✓ customer still sees new request button and confirm received flow… 0.05s  
+
+   PASS  Tests\Feature\SimulationTest
+  ✓ full journey ends at arrived and notifies the customer            0.09s  
+  ✓ each checkpoint gets closer to the destination                    0.10s  
+  ✓ created cancelled and finished shipments are ignored              0.06s  
+  ✓ road shipments follow the osrm road geometry                      0.09s  
+  ✓ road shipments fall back to a straight route when the routing se… 0.09s  
+  ✓ the command advances active shipments                             0.09s  
+  ✓ live endpoint is scoped to the owner                              0.12s  
+
+   PASS  Tests\Feature\TrackingTest
+  ✓ valid status flow updates shipment and keeps history              0.12s  
+  ✓ invalid status transition is rejected with 422                    0.07s  
+  ✓ delivered shipment is terminal                                    0.16s  
+  ✓ cargo cannot skip the arrival step                                0.14s  
+  ✓ event time must not be in the future or before latest event       0.07s  
+  ✓ checkpoint updates current location and validates coordinates     0.08s  
+  ✓ timeline is chronological and marks exceptions                    0.09s  
+  ✓ exception event type cannot be posted directly and customers can… 0.08s  
+  ✓ customer is notified when status changes                          0.08s  
+
+  Tests:    109 passed (492 assertions)
+  Duration: 6.79s
+
+Time: 00:06.592, Memory: 64.00 MB
+
+Auth (Tests\Feature\Auth)
+ ✔ Api register creates customer with hashed password and ignores role input
+ ✔ Api register validates input
+ ✔ Api login with valid credentials returns token
+ ✔ Api login with invalid credentials returns 401
+ ✔ Api requires authentication
+ ✔ Api token grants access and logout revokes tokens
+ ✔ Web guest is redirected to login
+ ✔ Web login with wrong password fails and correct password works
+
+Dashboard (Tests\Feature\Dashboard)
+ ✔ Dashboard numbers come from the database and are scoped by role
+ ✔ Dashboard with no data does not fail
+ ✔ Dashboard returns data for the visual widgets
+ ✔ Web pages render for each role and enforce access
+ ✔ Web business rule violation redirects back with error instead of 500
+
+Delay Flow (Tests\Feature\DelayFlow)
+ ✔ Eta update flags delay with severity and notifies customer
+ ✔ Eta update requires a new eta
+ ✔ Delay filter works server side
+
+Delay Reason (Tests\Feature\DelayReason)
+ ✔ No reason when not delayed or nothing explains the delay
+ ✔ Reason comes from the exception type
+ ✔ An open exception wins over a resolved one
+ ✔ Dashboard lists delayed shipments with route and reason
+ ✔ Shipment list can filter by open exception and shows the reason
+
+Delivery Flow (Tests\Feature\DeliveryFlow)
+ ✔ Arrival records the arrival time notifies the customer and keeps the cargo on the map
+ ✔ Customer confirms receipt and the cargo stays on the map
+ ✔ Only the owner can confirm and operators cannot set delivered
+ ✔ Unread counter endpoint feeds the live badge
+
+Email Verification (Tests\Feature\EmailVerification)
+ ✔ Registration sends a verification email and asks to verify
+ ✔ Unverified user cannot open the app until verified
+ ✔ Signed link verifies the email
+ ✔ Link with wrong hash does not verify
+ ✔ Verification email can be resent
+ ✔ Users created by an admin are already verified
+
+Eta Service (Tests\Unit\EtaService)
+ ✔ Classify applies default thresholds with data set "early"
+ ✔ Classify applies default thresholds with data set "exactly on time"
+ ✔ Classify applies default thresholds with data set "tiny delay"
+ ✔ Classify applies default thresholds with data set "upper LOW bound"
+ ✔ Classify applies default thresholds with data set "just above LOW"
+ ✔ Classify applies default thresholds with data set "upper MEDIUM bound"
+ ✔ Classify applies default thresholds with data set "just above MEDIUM"
+ ✔ Classify applies default thresholds with data set "very late"
+ ✔ Thresholds are configurable
+ ✔ Evaluate uses eta while in transit and explains the values
+ ✔ Evaluate uses actual arrival when delivered and ignores cancelled
+
+Example (Tests\Feature\Example)
+ ✔ Guests are sent to the login page
+ ✔ Logged in users are sent to the dashboard
+
+Example (Tests\Unit\Example)
+ ✔ That true is true
+
+Exception (Tests\Feature\Exception)
+ ✔ Operator opens exception with detection time and timeline marker
+ ✔ Validation and authorization
+ ✔ Status moves forward and resolution time is stored
+ ✔ Customer cannot update exception
+
+External Api (Tests\Feature\ExternalApi)
+ ✔ Weather success
+ ✔ Weather provider error is handled gracefully
+ ✔ Weather timeout is handled gracefully
+ ✔ Weather empty payload is handled gracefully
+ ✔ Weather respects shipment authorization
+ ✔ Geocoding for staff
+ ✔ Geocoding provider error is handled gracefully
+ ✔ Geocoding is forbidden for customers
+
+Live Map Data (Tests\Feature\LiveMapData)
+ ✔ Dashboard positions carry origin eta and last scan time
+ ✔ Shipment page embeds the live route data and script
+
+Locale (Tests\Feature\Locale)
+ ✔ Login page ships english source text and the client side switcher
+ ✔ Pdf translation groups have the same keys in english and indonesian
+ ✔ Every delay reason has an indonesian text
+
+Reference List Api (Tests\Feature\ReferenceListApi)
+ ✔ Carriers are paginated and filterable
+ ✔ Locations are paginated and filterable
+ ✔ Customers still cannot list carriers or locations
+
+Report (Tests\Feature\Report)
+ ✔ Guests are redirected to login
+ ✔ Customer report only lists their own shipments
+ ✔ Filters narrow the report
+ ✔ Invalid filter value is rejected
+ ✔ Summary numbers come from the database
+ ✔ Pdf view follows the selected language and shows the delay reason
+ ✔ Pdf language must be a supported one
+ ✔ Pdf is downloadable when the engine is installed
+
+Shipment Api (Tests\Feature\ShipmentApi)
+ ✔ Operator can create shipment and initial event is recorded
+ ✔ Customer can request shipment only for themselves
+ ✔ Validation rejects bad data
+ ✔ Customer only sees and opens own shipments
+ ✔ Staff see all shipments with server side pagination and filters
+ ✔ Operator can only update shipments they created
+ ✔ Status cannot be changed through update endpoint
+ ✔ Only admin can delete and only when created
+ ✔ Carrier and location endpoints are role protected
+
+Shipment Request Flow (Tests\Feature\ShipmentRequestFlow)
+ ✔ Customer request is pending and notifies all admins and operators
+ ✔ Operator approval notifies admins and customer but not other operators
+ ✔ Admin approval notifies all operators
+ ✔ Staff created shipment notifies the other staff role
+ ✔ Customer cannot approve edit or see other requests
+ ✔ Customer form has no schedule fields but staff form has
+ ✔ Cannot approve without schedule and operator sets it when approving
+ ✔ Operator can edit customer request and approve in one step
+ ✔ Approve is only possible for pending
+ ✔ Viewer mode hides request buttons and blocks writes
+ ✔ Customer still sees new request button and confirm received flow is unchanged
+
+Simulation (Tests\Feature\Simulation)
+ ✔ Full journey ends at arrived and notifies the customer
+ ✔ Each checkpoint gets closer to the destination
+ ✔ Created cancelled and finished shipments are ignored
+ ✔ Road shipments follow the osrm road geometry
+ ✔ Road shipments fall back to a straight route when the routing service fails
+ ✔ The command advances active shipments
+ ✔ Live endpoint is scoped to the owner
+
+Tracking (Tests\Feature\Tracking)
+ ✔ Valid status flow updates shipment and keeps history
+ ✔ Invalid status transition is rejected with 422
+ ✔ Delivered shipment is terminal
+ ✔ Cargo cannot skip the arrival step
+ ✔ Event time must not be in the future or before latest event
+ ✔ Checkpoint updates current location and validates coordinates
+ ✔ Timeline is chronological and marks exceptions
+ ✔ Exception event type cannot be posted directly and customers cannot add events
+ ✔ Customer is notified when status changes
+
+OK (109 tests, 492 assertions)

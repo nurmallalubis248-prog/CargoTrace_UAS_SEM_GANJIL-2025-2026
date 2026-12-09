@@ -33,10 +33,10 @@ Maps the requirements of the "CargoTrace UAS Final Project Brief" (slides 2-24) 
 | ERD and data dictionary | `docs/ERD.md`, `docs/DATA_DICTIONARY.md` |
 | Architecture diagram | `docs/ARCHITECTURE.md` |
 | Postman collection / API documentation | `postman/CargoTrace.postman_collection.json` |
-| Automated tests and test evidence | `tests/`, CI in `.github/workflows/tests.yml`; **regenerate `docs/test-evidence.txt` with `php artisan test` before submitting** |
+| Automated tests and test evidence | `tests/`, CI in `.github/workflows/tests.yml`; latest run saved in `docs/test-evidence.txt` |
 | Known limitations and future work | README "Known limitations and future work" |
 | Attribution for libraries and external code, AI usage | README "Attribution" |
-| Live deployed application with a demo account | **TODO: deploy (see `docs/DEPLOYMENT.md`) and put the URL in the README** |
+| Live deployed application with a demo account | deployed at https://cargotracenurmalla.ct.ws/ (demo accounts listed in the README; see `docs/DEPLOYMENT.md`) |
 | Screenshots and short demo video | optional, not included |
 | Docker | advanced / optional, not included |
 

@@ -1,0 +1,501 @@
+==============================================================================
+ MANUAL INSTALASI CARGOTRACE
+ Sistem Pelacakan & Manajemen Pengiriman Kargo Global
+ Laravel 12 | PHP 8.3 | MySQL / MariaDB
+==============================================================================
+ Disusun oleh : Nurmala Lubis (250180066)
+ Repositori   : https://github.com/nurmallalubis248-prog/CargoTrace_UAS_SEM_GANJIL-2025-2026
+ Demo online  : https://cargotracenurmalla.ct.ws/
+ Alamat lokal : http://127.0.0.1:8000
+==============================================================================
+
+
+DAFTAR ISI
+----------
+ 1. Kebutuhan Sistem
+ 2. Menyiapkan Folder Proyek
+ 3. Instalasi Cara A : Terminal + Artisan (disarankan)
+ 4. Instalasi Cara B : Impor SQL lewat phpMyAdmin (tanpa migrate)
+ 5. Instalasi di XAMPP (Windows)
+ 6. Akun Demo untuk Login
+ 7. Pengaturan File .env
+ 8. Menjalankan Mode Simulasi (kargo bergerak otomatis)
+ 9. Menjalankan Pengujian Otomatis
+10. Menguji REST API dengan Postman
+11. Instalasi di Hosting (InfinityFree / hosting tanpa SSH)
+12. Instalasi di Server/VPS dengan SSH
+13. Mereset Database
+14. Pemecahan Masalah (Troubleshooting)
+
+
+==============================================================================
+1. KEBUTUHAN SISTEM
+==============================================================================
+Perangkat lunak yang harus ada di komputer:
+
+  [1] PHP 8.3 atau lebih baru (minimal 8.2 sesuai composer.json)
+      Ekstensi PHP yang dibutuhkan:
+      pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json, bcmath,
+      fileinfo (dan gd bila PDF memuat gambar)
+  [2] Composer (pengelola paket PHP)        https://getcomposer.org
+  [3] MySQL 8 atau MariaDB                  (sudah termasuk di XAMPP)
+  [4] Git                                   https://git-scm.com
+  [5] Browser modern (Chrome / Edge / Firefox)
+  [6] Koneksi internet, karena Leaflet, Chart.js, Tailwind (CDN), peta
+      OpenStreetMap, OSRM, Open-Meteo, dan Nominatim dimuat dari internet.
+
+Opsional:
+  - XAMPP (paket PHP + MySQL + phpMyAdmin untuk Windows)
+  - Postman (untuk uji REST API)
+  - Node.js dan npm: TIDAK wajib. Aplikasi memakai Tailwind lewat CDN,
+    jadi "npm install" tidak diperlukan untuk menjalankan proyek ini.
+
+Cek versi yang terpasang:
+
+  php -v
+  composer -V
+  mysql --version
+  git --version
+
+
+==============================================================================
+2. MENYIAPKAN FOLDER PROYEK
+==============================================================================
+Pilih salah satu.
+
+Opsi 1 - Clone dari GitHub:
+
+  git clone https://github.com/nurmallalubis248-prog/CargoTrace_UAS_SEM_GANJIL-2025-2026.git cargotrace
+  cd cargotrace
+
+Opsi 2 - Dari file ZIP:
+
+  1. Ekstrak file cargotrace.zip.
+  2. Buka terminal / Command Prompt di dalam folder "cargotrace"
+     (folder yang berisi file "artisan" dan "composer.json").
+
+Catatan: kalau memakai XAMPP, letakkan folder di C:\xampp\htdocs\cargotrace
+
+
+==============================================================================
+3. INSTALASI CARA A : TERMINAL + ARTISAN (DISARANKAN)
+==============================================================================
+Jalankan perintah berikut satu per satu di dalam folder proyek.
+
+LANGKAH 1 - Pasang dependensi PHP
+
+  composer install
+
+  (Perintah ini juga memasang barryvdh/laravel-dompdf untuk laporan PDF
+   dan laravel/sanctum untuk token REST API.)
+
+LANGKAH 2 - Buat file .env
+
+  Linux / macOS / Git Bash :   cp .env.example .env
+  Windows (CMD)            :   copy .env.example .env
+
+LANGKAH 3 - Buat kunci aplikasi
+
+  php artisan key:generate
+
+LANGKAH 4 - Buat database kosong bernama "cargotrace"
+
+  Lewat terminal MySQL:
+
+    mysql -u root -p
+    CREATE DATABASE cargotrace CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    EXIT;
+
+  Atau lewat phpMyAdmin: menu "Databases" > isi nama "cargotrace" > Create.
+
+LANGKAH 5 - Sesuaikan koneksi database di .env
+
+  DB_CONNECTION=mysql
+  DB_HOST=127.0.0.1
+  DB_PORT=3306
+  DB_DATABASE=cargotrace
+  DB_USERNAME=root
+  DB_PASSWORD=            (kosong untuk XAMPP bawaan; isi bila MySQL Anda
+                           memakai password)
+
+LANGKAH 6 - Buat tabel dan isi akun demo
+
+  php artisan migrate --seed
+
+  Hasilnya: semua tabel dibuat dan 4 akun demo terisi (lihat bagian 6).
+  Data pengangkut, lokasi, dan pengiriman SENGAJA kosong. Admin
+  menambahkannya lewat menu Admin di aplikasi.
+
+LANGKAH 7 - Jalankan server
+
+  php artisan serve
+
+LANGKAH 8 - Buka di browser
+
+  http://127.0.0.1:8000
+
+  Login memakai akun demo pada bagian 6.
+
+
+==============================================================================
+4. INSTALASI CARA B : IMPOR SQL LEWAT phpMyAdmin (TANPA MIGRATE)
+==============================================================================
+Cara ini cocok bila tidak ingin memakai "php artisan migrate".
+
+  1. Lakukan LANGKAH 1 sampai 3 pada bagian 3
+     (composer install, salin .env, key:generate).
+  2. Buka phpMyAdmin (http://localhost/phpmyadmin).
+  3. Buat database "cargotrace".
+  4. Pilih database tersebut > tab "Import" > pilih file
+       database/cargotrace_schema.sql
+     > klik "Go".
+  5. Atur DB_* di .env (lihat Langkah 5 bagian 3).
+  6. Jalankan: php artisan serve
+
+PERHATIAN: gunakan CARA A ATAU CARA B, jangan keduanya. Jika dicampur akan
+muncul galat "Table 'users' already exists". Bila terlanjur, jalankan
+"php artisan migrate:fresh --seed" (lihat bagian 13).
+
+
+==============================================================================
+5. INSTALASI DI XAMPP (WINDOWS)
+==============================================================================
+  1. Pasang XAMPP (PHP 8.3) dari https://www.apachefriends.org
+  2. Buka XAMPP Control Panel, lalu Start "Apache" dan "MySQL".
+  3. Pasang Composer untuk Windows dari https://getcomposer.org
+  4. Salin atau ekstrak proyek ke C:\xampp\htdocs\cargotrace
+  5. Buka phpMyAdmin (http://localhost/phpmyadmin) dan buat database
+     "cargotrace".
+  6. Buka Command Prompt:
+
+       cd C:\xampp\htdocs\cargotrace
+       composer install
+       copy .env.example .env
+       php artisan key:generate
+
+  7. Pastikan .env berisi:
+
+       DB_HOST=127.0.0.1
+       DB_DATABASE=cargotrace
+       DB_USERNAME=root
+       DB_PASSWORD=
+
+  8. Jalankan:
+
+       php artisan migrate --seed
+       php artisan serve
+
+  9. Buka http://127.0.0.1:8000
+
+Jika perintah "php" tidak dikenali, tambahkan C:\xampp\php ke PATH Windows
+(Environment Variables > Path > New).
+
+
+==============================================================================
+6. AKUN DEMO UNTUK LOGIN
+==============================================================================
+Kata sandi semua akun: password
+
+  +----------------------+--------------------------------+----------------------+
+  | Peran                | Email                          | Nama                 |
+  +----------------------+--------------------------------+----------------------+
+  | Administrator        | cargotrace2002@gmail.com       | Admin CargoTrace     |
+  | Logistics Operator   | operatorcargotrace@gmail.com   | Logistics Operator   |
+  | Customer             | lunacanti200207@gmail.com      | PT Nusantara Export  |
+  | Customer             | malaimut087@gmail.com          | Samudra Trading Co.  |
+  +----------------------+--------------------------------+----------------------+
+
+Daftar akun ini tampil di halaman login hanya jika di .env tertulis
+SHOW_DEMO_ACCOUNTS=true. Ubah atau hapus akun ini pada deployment publik.
+
+Alur pemakaian pertama kali:
+  1. Login sebagai Administrator.
+  2. Tambahkan data master: menu "Pengangkut" (carrier) dan "Lokasi"
+     (terminal, pelabuhan, bandara).
+  3. Login sebagai Operator atau Customer untuk membuat / mengajukan
+     pengiriman.
+
+
+==============================================================================
+7. PENGATURAN FILE .env
+==============================================================================
+Variabel penting di file .env:
+
+  APP_NAME=CargoTrace
+  APP_ENV=local                 (production untuk server publik)
+  APP_DEBUG=true                (false untuk server publik)
+  APP_URL=http://localhost:8000
+
+  DB_CONNECTION=mysql
+  DB_HOST=127.0.0.1
+  DB_PORT=3306
+  DB_DATABASE=cargotrace
+  DB_USERNAME=root
+  DB_PASSWORD=
+
+  SESSION_DRIVER=file
+  CACHE_STORE=file
+
+  # Batas keterlambatan (jam): <=6 LOW, <=24 MEDIUM, >24 HIGH
+  CARGOTRACE_DELAY_LOW_MAX_HOURS=6
+  CARGOTRACE_DELAY_MEDIUM_MAX_HOURS=24
+
+  # API eksternal
+  EXTERNAL_API_TIMEOUT=5
+  WEATHER_BASE_URL=https://api.open-meteo.com/v1/forecast
+  ROUTING_BASE_URL=https://router.project-osrm.org/route/v1/driving
+  GEOCODING_BASE_URL=https://nominatim.openstreetmap.org/search
+  GEOCODING_USER_AGENT="CargoTrace-UAS/1.0 (email-anda@contoh.com)"
+      -> Ganti dengan email Anda (syarat kebijakan Nominatim).
+
+  SHOW_DEMO_ACCOUNTS=true
+
+  # Verifikasi email (opsional, untuk pendaftaran customer mandiri)
+  MAIL_MAILER=smtp
+  MAIL_HOST=smtp.gmail.com
+  MAIL_PORT=587
+  MAIL_USERNAME=email-anda@gmail.com
+  MAIL_PASSWORD=sandi-aplikasi-gmail
+  MAIL_FROM_ADDRESS=email-anda@gmail.com
+      -> Gunakan "App Password" Gmail, bukan kata sandi Gmail biasa.
+
+  # Kode otorisasi daftar Admin / Operator dari halaman login
+  # (kosong = peran itu tidak bisa daftar sendiri)
+  ADMIN_REGISTRATION_CODE=
+  OPERATOR_REGISTRATION_CODE=
+
+  # Kontak admin di halaman login (kosong = disembunyikan)
+  CONTACT_WHATSAPP=             (angka saja, contoh 6281234567890)
+  CONTACT_PHONE=
+  CONTACT_INSTAGRAM=
+  CONTACT_EMAIL=
+
+Setelah mengubah .env, jalankan:
+
+  php artisan config:clear
+
+Mengubah batas keterlambatan (contoh):
+
+  CARGOTRACE_DELAY_LOW_MAX_HOURS=12
+  CARGOTRACE_DELAY_MEDIUM_MAX_HOURS=24
+  php artisan config:clear
+
+
+==============================================================================
+8. MENJALANKAN MODE SIMULASI (KARGO BERGERAK OTOMATIS)
+==============================================================================
+Mode ini bersifat opsional untuk demonstrasi.
+
+  1. Di .env ubah:
+
+       CARGOTRACE_SIMULATION=true
+       CARGOTRACE_SIMULATION_MODE=time
+       CARGOTRACE_SIMULATION_TIME_SCALE=1
+           (144 = perjalanan 3 hari selesai sekitar 30 menit)
+       CARGOTRACE_SIMULATION_AUTO_DELIVER=true
+
+  2. php artisan config:clear
+  3. Agar kargo tetap bergerak saat tidak ada yang membuka halaman,
+     jalankan di terminal terpisah:
+
+       php artisan schedule:work
+
+  4. Mode bertahap manual:
+
+       php artisan cargotrace:simulate --mode=step --step=25
+
+Setiap langkah simulasi tercatat sebagai tracking event sungguhan dengan
+deskripsi berawalan "[Simulation]".
+
+
+==============================================================================
+9. MENJALANKAN PENGUJIAN OTOMATIS
+==============================================================================
+  php artisan test
+
+Pengujian memakai SQLite in-memory (lihat phpunit.xml), sehingga TIDAK
+menyentuh data MySQL Anda. Cakupan: autentikasi, API pengiriman, tracking,
+aturan ETA/keterlambatan, exception, API eksternal, dashboard, bahasa,
+laporan PDF, dan simulator.
+
+Simpan hasil ke file:
+
+  php artisan test | tee docs/test-evidence.txt        (Linux/macOS/Git Bash)
+
+Pastikan ekstensi pdo_sqlite aktif di php.ini
+(hapus tanda ; pada baris extension=pdo_sqlite).
+
+
+==============================================================================
+10. MENGUJI REST API DENGAN POSTMAN
+==============================================================================
+  1. Jalankan server: php artisan serve
+  2. Buka Postman > Import > pilih file
+       postman/CargoTrace.postman_collection.json
+  3. Jalankan request "Login" (akun demo di bagian 6). Token Sanctum
+     tersimpan otomatis untuk request berikutnya.
+  4. Semua endpoint berawalan /api, contoh:
+
+       POST /api/login
+       GET  /api/shipments
+       POST /api/shipments/{id}/tracking
+       GET  /api/dashboard
+
+Kode galat: 401 belum login, 403 tidak berhak, 404 tidak ditemukan,
+422 validasi gagal, 429 terlalu banyak permintaan.
+
+
+==============================================================================
+11. INSTALASI DI HOSTING (INFINITYFREE / HOSTING TANPA SSH)
+==============================================================================
+Hosting gratis biasanya hanya menyediakan File Manager/FTP dan phpMyAdmin.
+Siapkan semuanya di komputer sendiri, lalu unggah.
+
+  1. Di komputer:
+
+       composer install --no-dev --optimize-autoloader
+       copy .env.example .env
+       php artisan key:generate
+
+  2. Edit .env untuk produksi:
+
+       APP_ENV=production
+       APP_DEBUG=false
+       APP_URL=https://domain-anda
+       DB_HOST=<host database dari panel hosting>
+       DB_DATABASE=<nama database>
+       DB_USERNAME=<user database>
+       DB_PASSWORD=<sandi database>
+       SHOW_DEMO_ACCOUNTS=true         (hanya untuk demo)
+
+  3. Di panel hosting buat database MySQL, lalu di phpMyAdmin impor:
+       database/cargotrace_schema.sql
+     (jangan jalankan migrate bersamaan dengan impor ini).
+
+  4. Unggah proyek lewat FTP / File Manager, TERMASUK folder vendor/ dan
+     file .env. Jangan unggah .git/, tests/, atau file log.
+
+  5. Karena web root biasanya folder tetap (misalnya htdocs), pilih salah
+     satu:
+
+     a) Isi folder public/ dipindah ke web root; sisa proyek ditaruh di
+        folder DI LUAR web root. Lalu ubah dua jalur di public/index.php
+        (vendor/autoload.php dan bootstrap/app.php) agar menunjuk ke
+        folder tersebut.
+
+     b) Seluruh proyek ditaruh di web root dan buat .htaccess di root yang
+        mengarahkan semua permintaan ke public/. Pastikan .env, storage/,
+        dan vendor/ tidak bisa diakses dari browser.
+
+  6. Buat storage/ dan bootstrap/cache/ dapat ditulis (permission 775).
+  7. Pastikan HTTPS aktif (diperlukan service worker / PWA).
+  8. Verifikasi:
+       - https://domain-anda/login terbuka dan akun demo berfungsi
+       - https://domain-anda/.env menghasilkan 403/404
+       - Salah URL menampilkan halaman error, bukan stack trace
+
+Catatan: hosting gratis kadang memblokir permintaan HTTP keluar. Jika peta,
+cuaca, atau geocoding gagal hanya di situs online, kemungkinan itu
+penyebabnya.
+
+
+==============================================================================
+12. INSTALASI DI SERVER / VPS DENGAN SSH
+==============================================================================
+  git clone https://github.com/nurmallalubis248-prog/CargoTrace_UAS_SEM_GANJIL-2025-2026.git cargotrace
+  cd cargotrace
+  composer install --no-dev --optimize-autoloader
+  cp .env.example .env
+  nano .env                       (isi nilai produksi, lihat bagian 11 no. 2)
+  php artisan key:generate
+  php artisan migrate --seed --force
+  chmod -R ug+rw storage bootstrap/cache
+  php artisan config:cache
+  php artisan route:cache
+
+Arahkan document root web server (Apache/Nginx) ke folder public/.
+
+Setelah mengubah .env di server yang memakai config:cache:
+
+  php artisan config:clear
+
+
+==============================================================================
+13. MEREST DATABASE
+==============================================================================
+Menghapus semua tabel, membuat ulang, dan mengisi ulang akun demo:
+
+  php artisan migrate:fresh --seed
+
+PERINGATAN: seluruh data di database akan hilang.
+
+
+==============================================================================
+14. PEMECAHAN MASALAH (TROUBLESHOOTING)
+==============================================================================
+Masalah : "php is not recognized" / "composer is not recognized"
+Solusi  : Tambahkan folder PHP (mis. C:\xampp\php) dan Composer ke PATH
+          Windows, lalu buka ulang terminal.
+
+Masalah : "SQLSTATE[HY000] [1049] Unknown database 'cargotrace'"
+Solusi  : Database belum dibuat. Buat database "cargotrace" dulu
+          (bagian 3 Langkah 4).
+
+Masalah : "SQLSTATE[HY000] [1045] Access denied for user"
+Solusi  : DB_USERNAME / DB_PASSWORD di .env salah. Lalu jalankan
+          php artisan config:clear
+
+Masalah : "No application encryption key has been specified"
+Solusi  : php artisan key:generate
+
+Masalah : "Table 'users' already exists" saat migrate
+Solusi  : Anda mencampur impor SQL dengan migrate. Jalankan
+          php artisan migrate:fresh --seed
+
+Masalah : Tombol Download PDF menampilkan "PDF engine is not installed"
+Solusi  : composer install   (paket barryvdh/laravel-dompdf belum terpasang)
+
+Masalah : Peta atau grafik tidak muncul
+Solusi  : Leaflet, Chart.js, dan Tailwind dimuat dari CDN. Pastikan komputer
+          terhubung ke internet.
+
+Masalah : Kartu dashboard menampilkan "-", jam diam, atau peta macet
+Solusi  : Browser memakai JavaScript lama dari cache service worker.
+          Buka DevTools > Application > Service workers > Unregister,
+          lalu Storage > Clear site data, kemudian muat ulang dengan
+          Ctrl + F5.
+
+Masalah : Peta bisa di-zoom tetapi tidak bisa digeser
+Solusi  : Sama seperti di atas (unregister service worker lalu hard reload).
+
+Masalah : Halaman error 500 tanpa keterangan
+Solusi  : Lihat storage/logs/laravel.log. Pastikan storage/ dan
+          bootstrap/cache/ dapat ditulis. Untuk sementara set
+          APP_DEBUG=true di .env (kembalikan ke false di server publik).
+
+Masalah : Email verifikasi tidak terkirim
+Solusi  : Periksa MAIL_* di .env. Untuk Gmail gunakan App Password dan
+          aktifkan verifikasi 2 langkah. Akun demo dan akun buatan admin
+          sudah terverifikasi otomatis.
+
+Masalah : php artisan test gagal "could not find driver"
+Solusi  : Aktifkan ekstensi pdo_sqlite dan sqlite3 di php.ini.
+
+
+==============================================================================
+RINGKASAN CEPAT (SEMUA PERINTAH BERURUTAN)
+==============================================================================
+  git clone https://github.com/nurmallalubis248-prog/CargoTrace_UAS_SEM_GANJIL-2025-2026.git cargotrace
+  cd cargotrace
+  composer install
+  cp .env.example .env            (Windows: copy .env.example .env)
+  php artisan key:generate
+  (buat database kosong "cargotrace", cek DB_* di .env)
+  php artisan migrate --seed
+  php artisan serve
+  -> buka http://127.0.0.1:8000
+  -> login: cargotrace2002@gmail.com / password
+
+==============================================================================
+ SELESAI
+==============================================================================

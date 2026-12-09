@@ -14,10 +14,12 @@ Shipment information is scattered, customers cannot see the latest status, delay
 ### Shipments and tracking
 - **Roles:** Administrator, Logistics Operator, Customer. Authorization is enforced on the server (policies + route middleware) for every page and API endpoint.
 - **Shipment CRUD** (create, list, detail, edit, delete) with search, filter, sort and server-side pagination by number/reference, status, carrier, origin, destination, date range and delay.
-- **Shipment lifecycle** with a validated state machine: `CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> ARRIVED -> DELIVERED` (`CANCELLED` from CREATED/BOOKED). Terminal states cannot be reopened.
+- **Shipment lifecycle** with a validated state machine: `CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> ARRIVED -> DELIVERED` (`CANCELLED` from CREATED/BOOKED). Customer requests start as `PENDING` and become `BOOKED` (or `CANCELLED`) once staff review them. Terminal states cannot be reopened.
   - `ARRIVED`: the cargo reached the destination. The arrival time is stored then (the delay is computed from it), the marker **stays on the live map** until delivery is recorded.
   - `DELIVERED`: manual confirmation when the customer presses **Confirm received** (an admin may do it on the customer's behalf; operators cannot). In auto-shipping demo mode (`CARGOTRACE_SIMULATION_AUTO_DELIVER=true`, the default) the server records `DELIVERED` itself on arrival;  Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 - **Tracking events** (append-only history), chronological timeline, normal vs. exception events, current location from the latest valid event. An event cannot be in the future or earlier than the latest event.
+- **Customer shipment requests:** a customer can submit a shipment request (status `PENDING`); admins and operators are notified and review it.
+- **Viewer mode:** a read-only demo without an account (session-based, no database user) so reviewers can explore the app safely.
 - **Cargo types:** general, container (FCL/LCL), bulk, refrigerated, liquid, hazardous.
 
 ### Delay detection and forecast
