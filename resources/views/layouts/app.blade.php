@@ -61,9 +61,23 @@
     aside.grad-side .side-art { position: relative; margin-top: auto; flex-shrink: 0; line-height: 0; pointer-events: none; }
     aside.grad-side .side-art svg { display: block; width: 100%; height: auto; }
     aside.grad-side .side-art p { position: absolute; left: 1.4rem; bottom: .9rem; right: 1rem; margin: 0; line-height: 1.3; color: #fff; font-style: italic; font-weight: 600; font-size: .95rem; text-shadow: 0 1px 6px rgba(60,120,30,.45); }
+
+    /* Anti-salin: teks tidak bisa diseleksi/disalin (kolom input tetap bisa diketik) */
+    body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    body a, body img { -webkit-user-drag: none; }
+    body input, body textarea, body select, body [contenteditable="true"] { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
 </style>
 </head>
 <body class="min-h-screen bg-matcha-50 text-ink-800">
+<script>
+    // Anti-salin: blokir copy/cut/seleksi/klik kanan di luar kolom input
+    (function () {
+        var okay = function (t) { return t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'); };
+        ['copy', 'cut', 'selectstart', 'dragstart', 'contextmenu'].forEach(function (ev) {
+            document.addEventListener(ev, function (e) { if (!okay(e.target)) e.preventDefault(); });
+        });
+    })();
+</script>
 @if(session('is_viewer') === true)
 <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem;padding:.45rem 1rem;background:#FFF4CC;border-bottom:1px solid #F2D675;color:#6B4E00;font-size:.8rem;font-weight:700">
     <span data-no-i18n>👁 Mode Viewer (Hanya Lihat)</span>
